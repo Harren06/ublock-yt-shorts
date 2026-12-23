@@ -8,18 +8,26 @@
 
 ! Hide all videos with the shorts indicator
 www.youtube.com##ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]:upward(ytd-video-renderer)
+! Same videos before their thumbnail overlay has loaded, except on history page
+www.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytd-video-renderer:has(ytd-thumbnail a[href^="/shorts/"])
 
 ! Remove generic shorts shelf except on history page
 www.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytd-reel-shelf-renderer
 
 ! Remove rich shelf shorts section
 www.youtube.com##ytd-rich-shelf-renderer[is-shorts],ytd-rich-shelf-renderer[is-shorts]:upward(ytd-rich-section-renderer)
-www.youtube.com##ytd-rich-item-renderer[rendered-from-rich-grid] ytm-shorts-lockup-view-model:upward(ytd-rich-item-renderer[rendered-from-rich-grid])
+! Variant of the shelf without the is-shorts attribute
+www.youtube.com##ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model)
+! Single shorts between regular videos
+www.youtube.com##ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model, yt-lockup-view-model a[href^="/shorts/"])
+
+! Hide shorts placed inside regular shelves on channel pages
+www.youtube.com##ytd-shelf-renderer ytm-shorts-lockup-view-model-v2
 
 ! Hide shorts button in sidebar
 www.youtube.com##ytd-guide-entry-renderer:has(.ytd-guide-entry-renderer[title="Shorts"])
 ! Tablet resolution
-www.youtube.com##ytd-mini-guide-entry-renderer:has(.ytd-mini-guide-entry-renderer[title="Shorts"])
+www.youtube.com##ytd-mini-guide-entry-renderer:has(a[href^="/shorts"])
 
 ! Hide shorts tab on channel pages
 www.youtube.com##yt-tab-shape[tab-title="Shorts"]
@@ -51,7 +59,7 @@ m.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytm-shorts-lockup-view-mo
 m.youtube.com##yt-tab-shape[tab-title="Shorts"]
 
 ! Hide shorts filter/category on top of homepage and search pages
-www.youtube.com##ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"])
+m.youtube.com##ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"])
 
 ! Hide shorts sections on search page
 m.youtube.com##ytm-shorts-lockup-view-model:upward(grid-shelf-view-model)
